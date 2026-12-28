@@ -435,6 +435,8 @@ img,video,svg,iframe{display:block}
 .foot address{margin-top:10px;font-style:normal;color:var(--soft)}
 .foot .fb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:50px;background:var(--card);font-weight:600;width:fit-content}
 .foot .fb:hover{border-color:var(--primary)}
+.foot .credit a{text-decoration:underline;text-underline-offset:2px}
+.foot .credit #photoCredits{display:block;margin-bottom:6px}
 .foot .credit{padding-top:16px;padding-bottom:20px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);opacity:.85}
 @media(min-width:820px){.foot .top{grid-template-columns:1fr auto;align-items:center}}
 /* Sticky Call / Directions bar on phones */
@@ -453,7 +455,7 @@ html.lock .quick{display:none}
     <a data-link="facebook" class="fb"><svg class="ic"><use href="#i-fb"/></svg>Facebook</a>
   </div>
   <!-- DEMO credit: keep it small -->
-  <p class="wrap credit">Concept demo by HIXZ Media</p>
+  <p class="wrap credit"><span id="photoCredits"></span>Concept demo by HIXZ Media</p>
 </footer>
 <nav class="quick" aria-label="Quick actions">
   <a data-link="tel" class="btn btn-o"><svg class="ic"><use href="#i-phone"/></svg><span data-t="btn_call">Call</span></a>
@@ -526,23 +528,37 @@ html.lock .quick{display:none}
   // photo: name of a photo in assets/photos/ (uses name-sm.jpg on phones, name.jpg on big screens)
   // video: optional silent loop, e.g. 'assets/videos/hero-loop.mp4' (H.264, faststart, ~1–1.5 MB). Leave '' for photo only.
   const HERO = {
-    photo: 'pier-boats',
+    photo: 'pier-boats',                            // your own shot later: assets/photos/pier-boats.jpg + -sm.jpg
+    // TEMP placeholder from Wikimedia Commons (free license, credit shown in the footer). Delete `url` once you have your own photo.
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pier_na_Savaneta%2C_Aruba.jpg/960px-Pier_na_Savaneta%2C_Aruba.jpg',
+    credit: { by: 'Ginelly.Q', license: 'CC BY 4.0', link: 'https://commons.wikimedia.org/wiki/File:Pier_na_Savaneta,_Aruba.jpg' },
     video: '',
-    sample: false,                                  // your own shot of the pier — no "Sample photo" tag needed
+    sample: true,                                   // shows a small "Sample photo" tag
     position: '50% 50%',
-    alt: 'The fishing pier at Zeerover with boats on the water'
+    alt: 'The coastline and a small pier in Savaneta, Aruba'
   };
 
   // ===================== SWAP: photos =====================
   // Each needs assets/photos/name-sm.jpg (800px wide) and assets/photos/name.jpg (1920px on the long side). Lowercase, hyphens.
   // sample: true → shows a small "Sample photo" tag (for stock photos). credit: where a stock photo came from.
   const PHOTOS = [
-    { name: 'fish-basket',   sample: false, credit: '', caption: { en: 'Today\'s catch',        pap: 'Pisca di awe',            nl: 'Vangst van de dag' },   alt: 'A basket of fried fish and shrimp' },
-    { name: 'counter-line',  sample: false, credit: '', caption: { en: 'Order at the counter',  pap: 'Pidi na e mostrador',     nl: 'Bestellen bij de balie' }, alt: 'People ordering at the counter' },
-    { name: 'plantain',      sample: false, credit: '', caption: { en: 'Fried plantain',        pap: 'Banana hasa',             nl: 'Gebakken banaan' },     alt: 'Fried plantain' },
-    { name: 'fishing-boats', sample: false, credit: '', caption: { en: 'The boats come in here', pap: 'E botonan ta drenta aki', nl: 'De boten komen hier binnen' }, alt: 'Fishing boats next to the pier' },
-    { name: 'sunset-pier',   sample: false, credit: '', caption: { en: 'Evenings on the pier',  pap: 'Anochi riba e pier',      nl: 'Avond op de pier' },    alt: 'The pier at sunset' },
-    { name: 'mango-ice-cream', sample: false, credit: '', caption: { en: 'Homemade mango ice cream', pap: 'Ijs di mango cas', nl: 'Huisgemaakt mango-ijs' }, alt: 'A cup of mango ice cream' }
+    // TEMP placeholders from Wikimedia Commons (free licenses, credits shown in the footer).
+    // To use your own photo instead: delete `url` + `credit`, and add assets/photos/<name>.jpg + <name>-sm.jpg.
+    { name: 'panbati-fish', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Pan_bati_-_Aruba.jpg/960px-Pan_bati_-_Aruba.jpg',
+      credit: { by: 'Caribiana', license: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Pan_bati_-_Aruba.jpg' },
+      caption: { en: 'Pan bati with fried fish', pap: 'Pan bati cu pisca hasa', nl: 'Pan bati met gebakken vis' }, alt: 'Pan bati with fried fish' },
+    { name: 'plantain', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Platano_frito.JPG/960px-Platano_frito.JPG',
+      credit: { by: 'Dtarazona', license: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Platano_frito.JPG' },
+      caption: { en: 'Fried plantain', pap: 'Banana hasa', nl: 'Gebakken banaan' }, alt: 'A plate of fried plantain' },
+    { name: 'fishing-boats', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Small_fisherman_boat%2C_Schoenerhaven%2C_Oranjestad_Aruba_01.jpg/960px-Small_fisherman_boat%2C_Schoenerhaven%2C_Oranjestad_Aruba_01.jpg',
+      credit: { by: 'Ginelly.Q', license: 'CC0', link: 'https://commons.wikimedia.org/wiki/File:Small_fisherman_boat,_Schoenerhaven,_Oranjestad_Aruba_01.jpg' },
+      caption: { en: 'Local fishing boats', pap: 'Botonan di pesca local', nl: 'Lokale vissersboten' }, alt: 'A small fishing boat on the water at night' },
+    { name: 'pier', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Pier_pa_yega_lama%2C_Savaneta_Aruba.jpg/960px-Pier_pa_yega_lama%2C_Savaneta_Aruba.jpg',
+      credit: { by: 'Ginelly.Q', license: 'CC BY 4.0', link: 'https://commons.wikimedia.org/wiki/File:Pier_pa_yega_lama,_Savaneta_Aruba.jpg' },
+      caption: { en: 'Down to the water', pap: 'Te na awa', nl: 'Naar het water' }, alt: 'A wooden pier leading to the sea in Savaneta' },
+    // Shoot these two yourself — no free photo fits:
+    { name: 'counter-line',    sample: false, caption: { en: 'Order at the counter', pap: 'Pidi na e mostrador', nl: 'Bestellen bij de balie' }, alt: 'People ordering at the counter' },
+    { name: 'mango-ice-cream', sample: false, caption: { en: 'Homemade mango ice cream', pap: 'Ijs di mango cas', nl: 'Huisgemaakt mango-ijs' }, alt: 'A cup of mango ice cream' }
   ];
 
   // ===================== SWAP: menu =====================
@@ -612,7 +628,7 @@ html.lock .quick{display:none}
       visit_h: 'Come down to the pier', visit_lead: 'On the south coast in Savaneta, right on the water. Come early, because the line can get long.',
       landmark: 'On the fishing pier, by the water',
       l_addr: 'Address', l_hours: 'Hours', l_pay: 'Payment', l_phone: 'Phone', tbc: 'Hours to be confirmed',
-      ph: 'Photo coming soon', sample: 'Sample photo'
+      ph: 'Photo coming soon', sample: 'Sample photo', photo_by: 'Photo:', credits: 'Placeholder photos via Wikimedia Commons:'
     },
     pap: {
       nav_home: 'Inicio', nav_menu: 'Menu', nav_reviews: 'Reseña', nav_visit: 'Bishita',
@@ -650,7 +666,7 @@ html.lock .quick{display:none}
       visit_h: 'Baha bin na e pier', visit_lead: 'Na e costa zuid na Savaneta, mesora riba awa. Bin trempan, pasobra e fila por bira largo.',
       landmark: 'Riba e pier di pescador, banda di awa',
       l_addr: 'Adres', l_hours: 'Horario', l_pay: 'Pago', l_phone: 'Telefon', tbc: 'Horario pa confirma',
-      ph: 'Potret ta bin pronto', sample: 'Potret di ehempel'
+      ph: 'Potret ta bin pronto', sample: 'Potret di ehempel', photo_by: 'Potret:', credits: 'Potret di ehempel via Wikimedia Commons:'
     },
     nl: {
       nav_home: 'Home', nav_menu: 'Menu', nav_reviews: 'Reviews', nav_visit: 'Bezoek',
@@ -688,7 +704,7 @@ html.lock .quick{display:none}
       visit_h: 'Kom naar de steiger', visit_lead: 'Aan de zuidkust in Savaneta, direct aan het water. Kom op tijd, want de rij kan lang worden.',
       landmark: 'Op de vissersteiger, aan het water',
       l_addr: 'Adres', l_hours: 'Openingstijden', l_pay: 'Betalen', l_phone: 'Telefoon', tbc: 'Openingstijden nog te bevestigen',
-      ph: 'Foto volgt', sample: 'Voorbeeldfoto'
+      ph: 'Foto volgt', sample: 'Voorbeeldfoto', photo_by: 'Foto:', credits: 'Voorbeeldfoto\'s via Wikimedia Commons:'
     },
     es: {}
   };
@@ -712,12 +728,13 @@ html.lock .quick{display:none}
   });
 
   // --- Media helper: <div class="media"> with small/large image (+ optional video) and a placeholder ---
-  function fillMedia(m, { name, video, alt, sample, eager }) {
-    const sm = `assets/photos/${name}-sm.jpg`, lg = `assets/photos/${name}.jpg`;
+  function fillMedia(m, { name, url, video, alt, sample, eager }) {
+    const sm = url || `assets/photos/${name}-sm.jpg`, lg = url || `assets/photos/${name}.jpg`;
     m.dataset.src = video || sm;
     const img = document.createElement('img');
     img.alt = alt || ''; img.decoding = 'async'; if (!eager) img.loading = 'lazy';
-    img.srcset = `${sm} 800w, ${lg} 1600w`; img.sizes = '(min-width: 820px) 50vw, 100vw'; img.src = sm;
+    if (!url) { img.srcset = `${sm} 800w, ${lg} 1600w`; img.sizes = '(min-width: 820px) 50vw, 100vw'; }
+    img.src = sm;
     m.appendChild(img);
     if (video) {
       const v = document.createElement('video');
@@ -735,7 +752,7 @@ html.lock .quick{display:none}
   }
 
   // --- Hero ---
-  fillMedia($('#heroMedia'), { name: HERO.photo, video: HERO.video, alt: HERO.alt, sample: HERO.sample, eager: true });
+  fillMedia($('#heroMedia'), { name: HERO.photo, url: HERO.url, video: HERO.video, alt: HERO.alt, sample: HERO.sample, eager: true });
   if (HERO.position) $$('#heroMedia img, #heroMedia video').forEach(el => el.style.objectPosition = HERO.position);
 
   // --- Gallery ---
@@ -743,10 +760,24 @@ html.lock .quick{display:none}
   PHOTOS.forEach((p, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
     const m = document.createElement('div'); m.className = 'media';
-    fillMedia(m, { name: p.name, alt: p.alt, sample: p.sample });
+    fillMedia(m, { name: p.name, url: p.url, alt: p.alt, sample: p.sample });
     const cap = document.createElement('span'); cap.className = 'cap'; cap.dataset.cap = i; m.appendChild(cap);
     b.appendChild(m); gal.appendChild(b);
   });
+
+  // --- Photo credits (required by the free licenses of the placeholder photos) ---
+  function renderCredits() {
+    const box = $('#photoCredits'); box.innerHTML = '';
+    const list = [HERO, ...PHOTOS].filter(p => p.url && p.credit);
+    if (!list.length) return;
+    box.append(t('credits') + ' ');
+    list.forEach((p, i) => {
+      const a = document.createElement('a'); a.href = p.credit.link; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = `${p.credit.by} (${p.credit.license})`;
+      box.append(a); if (i < list.length - 1) box.append(', ');
+    });
+    box.append('.');
+  }
 
   // --- Menu ---
   function renderMenu() {
@@ -805,7 +836,7 @@ html.lock .quick{display:none}
     $('#revLead').hidden = noRatings; $('#revLeadNo').hidden = !noRatings;
     $$('[data-cap]').forEach(el => el.textContent = L(PHOTOS[el.dataset.cap].caption));
     $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    renderMenu(); renderHours();
+    renderMenu(); renderHours(); renderCredits();
   }
   function setLang(code) { lang = code; try { localStorage.setItem('zr-lang', code); } catch (e) {} applyLang(); }
   applyLang();
@@ -829,8 +860,9 @@ html.lock .quick{display:none}
   function show(i) {
     const list = shown(); if (!list.length) return;
     cur = (i + list.length) % list.length; const p = PHOTOS[list[cur].dataset.i];
-    lbimg.src = `assets/photos/${p.name}.jpg`; lbimg.alt = p.alt;
-    $('#lbcount').textContent = `${cur + 1} / ${list.length}`; $('#lbcap').textContent = L(p.caption);
+    lbimg.src = p.url || `assets/photos/${p.name}.jpg`; lbimg.alt = p.alt;
+    $('#lbcount').textContent = `${cur + 1} / ${list.length}`;
+    $('#lbcap').textContent = L(p.caption) + (p.credit ? ` · ${t('photo_by')} ${p.credit.by} (${p.credit.license})` : '');
   }
   function close() { lb.hidden = true; document.documentElement.classList.remove('lock'); lbimg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
   gal.addEventListener('click', e => {
