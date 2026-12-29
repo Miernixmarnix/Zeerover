@@ -7,28 +7,28 @@
 <!-- DEMO: keep this until the site is approved and goes live on their own domain -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Zeerover on the fishing pier in Savaneta, Aruba. Fresh catch of the day, shrimp and cold drinks by the water. Kitchen closed on Mondays.">
-<meta name="theme-color" content="#F6F1E7">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 3v27' stroke='%2314202A' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M6 4h21l-4 7 4 7H6z' fill='%2314202A'/%3E%3Cpath d='M11 7l10 8M21 7 11 15' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* Light, salty "fishing pier" look: sand, sea teal, pirate-flag black and a red-umbrella accent.
-   Four pages in one file: Home (#home), Menu (#menu), Reviews (#reviews), Visit (#visit). */
+/* Zeerover's own look: the royal-blue ship's wheel on their sign, the black pirate flag with the red bandana,
+   sand and sea. Four pages in one file: Home (#home), Menu (#menu), Reviews (#reviews), Visit (#visit). */
 :root {
-  --bg: #F6F1E7;           /* main page background (sand) */
-  --alt: #EAF2F1;          /* alternate section background (sea mist) */
-  --tint: #E6D8BD;         /* weathered dock wood: icon circles, empty photo slots */
+  --bg: #F5F0E6;           /* main page background (sand) */
+  --alt: #E9EFF6;          /* alternate section background (sea mist) */
+  --tint: #E4D7BF;         /* weathered dock wood: icon circles, empty photo slots */
   --card: #FFFDF8;
-  --ink: #14202A;          /* pirate-flag navy black: text */
-  --soft: #50606A;         /* secondary text */
-  --line: rgba(20, 32, 42, .12);
-  --primary: #0B6F78;      /* sea teal: buttons (white text) */
-  --primary-dark: #08555C; /* button hover */
-  --accent: #C0392B;       /* red umbrella / bandana: small accents */
-  --sea: #0B6F78;          /* info icons */
+  --ink: #111C2B;          /* pirate-flag black: text */
+  --soft: #4E5B69;         /* secondary text */
+  --line: rgba(17, 28, 43, .12);
+  --primary: #1C4A97;      /* royal blue from the ship's wheel sign: buttons (white text) */
+  --primary-dark: #143A79; /* button hover */
+  --accent: #C8322B;       /* red bandana from the flag: small accents */
+  --sea: #1C4A97;          /* info icons */
   --star: #E0A526;         /* rating stars */
-  --shadow: 0 1px 2px rgba(20, 32, 42, .06), 0 10px 26px rgba(20, 32, 42, .08);
+  --shadow: 0 1px 2px rgba(17, 28, 43, .06), 0 10px 26px rgba(17, 28, 43, .08);
   --font-head: 'Zilla Slab', Rockwell, Georgia, serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   color-scheme: light;
@@ -78,12 +78,9 @@ img,video,svg,iframe{display:block}
 .media.is-missing>img,.media.is-missing>video{display:none}
 .ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--ink);font-size:14px;font-weight:600;
   background:repeating-linear-gradient(0deg,rgba(110,80,40,.10) 0 2px,transparent 2px 22px),var(--tint)}
-.ph svg{width:42px;height:42px}
 .media.is-missing .ph{display:flex}
 .ph code{font:500 12px ui-monospace,Consolas,monospace;color:var(--ink);opacity:.7;overflow-wrap:anywhere}
-.tag{position:absolute;left:10px;top:10px;z-index:2;padding:4px 9px;border-radius:6px;background:rgba(20,32,42,.72);color:#fff;font-size:12px;font-weight:600}
-.media.is-missing .tag{display:none}
-.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:32px 12px 10px;background:linear-gradient(to top,rgba(20,32,42,.7),transparent);color:#fff;font-size:14px;font-weight:600;text-align:left}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:32px 12px 10px;background:linear-gradient(to top,rgba(17,28,43,.7),transparent);color:#fff;font-size:14px;font-weight:600;text-align:left}
 .media.is-missing .cap{display:none}
 </style>
 </head>
@@ -95,18 +92,16 @@ img,video,svg,iframe{display:block}
   - ALL content you'll want to change lives at the top of the <script> at the bottom:
       CONFIG   ← phone, address, hours, links, ratings, languages
       HERO     ← hero photo / video
-      PHOTOS   ← photo slots (assets/photos/name-sm.jpg 800px + name.jpg 1920px)
-      MENU     ← sample menu (placeholders until confirmed)
+      PHOTOS   ← gallery (assets/photos/name-sm.jpg 800px wide + name.jpg 1920px)
+      MENU     ← menu (see the note above it for where it comes from)
       T        ← all page text in English (en), Papiamento (pap) and Dutch (nl)
   - Any text marked [price] or "to be confirmed" is a placeholder. Never fill it in without the owner's OK.
   ============================================================
 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- Simple flag mark (placeholder until we get their real logo) -->
-  <symbol id="i-logo" viewBox="0 0 48 48"><path d="M9 5v39" stroke="#14202A" stroke-width="3.5" stroke-linecap="round"/><path d="M10 7h30l-6 10 6 10H10z" fill="#14202A"/><path d="M17 11l14 12M31 11 17 23" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M10 7h30l-2.4 4H10z" fill="#C0392B"/></symbol>
   <symbol id="i-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2z"/><circle cx="8" cy="11" r=".6" fill="currentColor"/></g></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
-  <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></g></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></g></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/></g></symbol>
   <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/></g></symbol>
@@ -124,10 +119,10 @@ img,video,svg,iframe{display:block}
 
 <!-- ============ TOP BAR ============ -->
 <style>
-.bar{position:sticky;top:0;z-index:30;background:rgba(246,241,231,.97);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:30;background:rgba(245,240,230,.97);border-bottom:1px solid var(--line)}
 .bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo lang" "tabs tabs";align-items:center;column-gap:12px}
 .logo{grid-area:logo;display:flex;align-items:center;gap:8px;height:58px;font:700 22px/1 var(--font-head);white-space:nowrap}
-.logo svg{width:32px;height:32px}
+.logo img{width:42px;height:42px;border-radius:50%;flex:none}
 .lang{grid-area:lang;display:flex;padding:3px;border:1px solid var(--line);border-radius:50px;background:var(--card)}
 .lang button{min-width:42px;min-height:36px;padding:0 9px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:.03em;color:var(--soft)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -144,7 +139,7 @@ img,video,svg,iframe{display:block}
 </style>
 <header class="bar">
   <div class="wrap">
-    <a href="#home" class="logo" aria-label="Zeerover, home"><svg aria-hidden="true"><use href="#i-logo"/></svg>Zeerover</a>
+    <a href="#home" class="logo" aria-label="Zeerover, home"><img src="assets/logo.jpg" alt="" width="200" height="200"><span>Zeerover</span></a>
     <div class="lang" id="lang" role="group" aria-label="Language"></div>
     <nav class="tabs" aria-label="Pages">
       <a href="#home" data-page="home" data-t="nav_home">Home</a>
@@ -240,9 +235,9 @@ img,video,svg,iframe{display:block}
     <div class="wrap">
       <h2 data-t="gtk">Good to know before you go</h2>
       <ul class="card">
-        <li class="hot"><span class="dot"><svg class="ic"><use href="#i-cal"/></svg></span><span><b data-t="g1">Kitchen closed on Mondays</b><span data-t="g1s">Plan your visit Tuesday to Sunday</span></span></li>
-        <li><span class="dot"><svg class="ic"><use href="#i-clock"/></svg></span><span><b data-short-hours></b><span data-t="g2s">Hours to be confirmed</span></span></li>
-        <li><span class="dot"><svg class="ic"><use href="#i-cash"/></svg></span><span><b data-t="g3">Bring cash</b><span data-t="g3s">Cards may not be accepted</span></span></li>
+        <li class="hot"><span class="dot"><svg class="ic"><use href="#i-cal"/></svg></span><span><b data-t="g1">Kitchen closed on Mondays</b><span data-t="g1s">The bar is still open, 12–8 PM</span></span></li>
+        <li><span class="dot"><svg class="ic"><use href="#i-clock"/></svg></span><span><b data-short-hours></b><span data-t="g2s">Bar opens at 9 AM · to be confirmed</span></span></li>
+        <li><span class="dot"><svg class="ic"><use href="#i-card"/></svg></span><span><b data-t="g3">Cards accepted</b><span data-t="g3s">Visa, Mastercard and more · per the sign at the counter</span></span></li>
         <li><span class="dot"><svg class="ic"><use href="#i-scale"/></svg></span><span><b data-t="g4">Order at the counter</b><span data-t="g4s">Fish and shrimp are priced by weight</span></span></li>
         <li><span class="dot"><svg class="ic"><use href="#i-line"/></svg></span><span><b data-t="g5">Come early</b><span data-t="g5s">Lines get long at peak times</span></span></li>
         <li><span class="dot"><svg class="ic"><use href="#i-info"/></svg></span><span><b data-t="g6">Holiday closures</b><span data-t="g6s">Check Facebook around the holidays</span></span></li>
@@ -309,7 +304,7 @@ img,video,svg,iframe{display:block}
 .menu li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
 .menu li .nm{font-weight:600}
 .menu li .nm small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
-.menu li .fill{flex:1;border-bottom:1.5px dotted rgba(20,32,42,.25);transform:translateY(-4px)}
+.menu li .fill{flex:1;border-bottom:1.5px dotted rgba(17,28,43,.25);transform:translateY(-4px)}
 .menu li .pr{font-weight:600;white-space:nowrap}
 .menu li .pr.ph-txt{font:500 14px ui-monospace,Consolas,monospace;color:var(--accent)}
 @media(min-width:820px){.intro{padding:64px 0 8px}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps li{flex-direction:column}.menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}}
@@ -331,7 +326,7 @@ img,video,svg,iframe{display:block}
   <section class="sec" style="padding-top:8px">
     <div class="wrap">
       <div class="menu" id="menuList"></div>
-      <p class="note" style="border-style:solid;background:var(--card)"><svg class="ic"><use href="#i-cash"/></svg><span><b data-t="g3">Bring cash</b> · <span data-t="g3s">Cards may not be accepted</span></span></p>
+      <p class="note" style="border-style:solid;background:var(--card)"><svg class="ic"><use href="#i-card"/></svg><span><b data-t="g3">Cards accepted</b> · <span data-t="g3s">Visa, Mastercard and more · per the sign at the counter</span></span></p>
     </div>
   </section>
 </main>
@@ -414,8 +409,8 @@ img,video,svg,iframe{display:block}
       <div class="map"><iframe id="mapFrame" title="Map: Zeerover, Savaneta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
       <div class="card info">
         <div class="row"><svg class="ic"><use href="#i-pin"/></svg><div><span class="lbl" data-t="l_addr">Address</span><span class="val" data-address></span><span class="sub" data-t="landmark">On the fishing pier, by the water</span></div></div>
-        <div class="row"><svg class="ic"><use href="#i-clock"/></svg><div style="flex:1"><span class="lbl" data-t="l_hours">Hours</span><table class="hours" id="hoursTable"></table><span class="tbc" data-t="tbc">Hours to be confirmed</span></div></div>
-        <div class="row"><svg class="ic"><use href="#i-cash"/></svg><div><span class="lbl" data-t="l_pay">Payment</span><span class="val" data-t="g3">Bring cash</span><span class="sub" data-t="g3s">Cards may not be accepted</span></div></div>
+        <div class="row"><svg class="ic"><use href="#i-clock"/></svg><div style="flex:1"><span class="lbl" data-t="l_hours">Hours</span><table class="hours" id="hoursTable"></table><span class="tbc" data-t="tbc">From the sign at the counter · to be confirmed</span></div></div>
+        <div class="row"><svg class="ic"><use href="#i-card"/></svg><div><span class="lbl" data-t="l_pay">Payment</span><span class="val" data-t="g3">Cards accepted</span><span class="sub" data-t="g3s">Visa, Mastercard and more · per the sign at the counter</span></div></div>
         <div class="row"><svg class="ic"><use href="#i-phone"/></svg><div><span class="lbl" data-t="l_phone">Phone</span><a class="val link" data-link="tel" data-phone></a></div></div>
         <div class="ctas">
           <a data-link="directions" class="btn btn-p"><svg class="ic"><use href="#i-pin"/></svg><span data-t="btn_dir">Get directions</span></a>
@@ -431,16 +426,14 @@ img,video,svg,iframe{display:block}
 .foot{background:var(--alt);border-top:1px solid var(--line);font-size:15px}
 .foot .top{display:grid;gap:20px;padding-top:40px;padding-bottom:28px}
 .foot .name{display:flex;align-items:center;gap:8px;font:700 22px/1 var(--font-head)}
-.foot .name svg{width:30px;height:30px}
+.foot .name img{width:40px;height:40px;border-radius:50%;flex:none}
 .foot address{margin-top:10px;font-style:normal;color:var(--soft)}
 .foot .fb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:50px;background:var(--card);font-weight:600;width:fit-content}
 .foot .fb:hover{border-color:var(--primary)}
-.foot .credit a{text-decoration:underline;text-underline-offset:2px}
-.foot .credit #photoCredits{display:block;margin-bottom:6px}
 .foot .credit{padding-top:16px;padding-bottom:20px;border-top:1px solid var(--line);font-size:12px;color:var(--soft);opacity:.85}
 @media(min-width:820px){.foot .top{grid-template-columns:1fr auto;align-items:center}}
 /* Sticky Call / Directions bar on phones */
-.quick{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(246,241,231,.97);border-top:1px solid var(--line)}
+.quick{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(245,240,230,.97);border-top:1px solid var(--line)}
 .quick .btn{min-height:48px;padding:0 12px}
 body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 @media(min-width:820px){.quick{display:none}body{padding-bottom:0}}
@@ -449,13 +442,13 @@ html.lock .quick{display:none}
 <footer class="foot">
   <div class="wrap top">
     <div>
-      <p class="name"><svg aria-hidden="true"><use href="#i-logo"/></svg>Zeerover</p>
+      <p class="name"><img src="assets/logo.jpg" alt="" width="200" height="200"><span>Zeerover</span></p>
       <address><span data-address></span><br><a data-link="tel" data-phone></a></address>
     </div>
     <a data-link="facebook" class="fb"><svg class="ic"><use href="#i-fb"/></svg>Facebook</a>
   </div>
   <!-- DEMO credit: keep it small -->
-  <p class="wrap credit"><span id="photoCredits"></span>Concept demo by HIXZ Media</p>
+  <p class="wrap credit">Concept demo by HIXZ Media</p>
 </footer>
 <nav class="quick" aria-label="Quick actions">
   <a data-link="tel" class="btn btn-o"><svg class="ic"><use href="#i-phone"/></svg><span data-t="btn_call">Call</span></a>
@@ -464,7 +457,7 @@ html.lock .quick{display:none}
 
 <!-- ============ PHOTO VIEWER ============ -->
 <style>
-.modal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#0D151B;color:#fff}
+.modal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#0B1320;color:#fff}
 .mbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 20px;font-size:15px;font-weight:600;color:rgba(255,255,255,.85)}
 .mbtn{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}
 .mbtn:hover{background:rgba(255,255,255,.24)}
@@ -503,17 +496,17 @@ html.lock .quick{display:none}
 
     // Ratings: re-check the numbers the day before the pitch
     ratings: {
-      google:      { score: 4.6, count: 8719 },
+      google:      { score: 4.6, count: 8731 },
       tripadvisor: { score: 4.5, count: 4132 },
       asOf: { en: 'December 2026', pap: 'december 2026', nl: 'december 2026' }
     },
 
-    // Hours — TO BE CONFIRMED. Facebook says the kitchen is closed on Mondays; Google shows closing at 9 PM;
-    // most listings say 11 AM – 9 PM, but one guide says Wednesday–Sunday only. Ask the owner.
-    shortHours: { en: 'Tue–Sun, 11 AM–9 PM', pap: 'Djamars–diadomingo, 11:00–21:00', nl: 'Di–zo, 11:00–21:00' },
+    // Hours from the sign at the counter (photo on Google Maps) — TO BE CONFIRMED with the owner.
+    shortHours: { en: 'Kitchen Tue–Sun, 11 AM–9 PM', pap: 'Cushina djamars–diadomingo, 11:00–21:00', nl: 'Keuken di–zo, 11:00–21:00' },
     hours: [
-      { days: { en: 'Tuesday – Sunday', pap: 'Djamars – diadomingo', nl: 'Dinsdag – zondag' }, time: { en: '11 AM – 9 PM', pap: '11:00 – 21:00', nl: '11:00 – 21:00' } },
-      { days: { en: 'Monday', pap: 'Djaluna', nl: 'Maandag' }, time: { en: 'Kitchen closed', pap: 'Cushina cera', nl: 'Keuken dicht' } }
+      { days: { en: 'Kitchen · Tue – Sun', pap: 'Cushina · djamars – diadomingo', nl: 'Keuken · di – zo' }, time: { en: '11 AM – 9 PM', pap: '11:00 – 21:00', nl: '11:00 – 21:00' } },
+      { days: { en: 'Bar · Tue – Sun', pap: 'Bar · djamars – diadomingo', nl: 'Bar · di – zo' }, time: { en: '9 AM – 1 AM', pap: '9:00 – 1:00', nl: '9:00 – 1:00' } },
+      { days: { en: 'Monday', pap: 'Djaluna', nl: 'Maandag' }, time: { en: 'Bar 12 – 8 PM, kitchen closed', pap: 'Bar 12:00 – 20:00, cushina cera', nl: 'Bar 12:00 – 20:00, keuken dicht' } }
     ],
 
     // Languages shown in the toggle (Dutch included because many reviewers are Dutch).
@@ -521,48 +514,34 @@ html.lock .quick{display:none}
 
     // true  = empty photo slots show the file path to add (handy while building)
     // false = empty slots show a neat "Photo coming soon" tile  ← set to false before the pitch
-    showFilePaths: true
+    showFilePaths: false   // true = empty photo slots show which file to add (handy while building)
   };
 
   // ===================== SWAP: hero =====================
-  // photo: name of a photo in assets/photos/ (uses name-sm.jpg on phones, name.jpg on big screens)
+  // photo: name of a photo in assets/photos/ (name-sm.jpg on phones, name.jpg on big screens)
   // video: optional silent loop, e.g. 'assets/videos/hero-loop.mp4' (H.264, faststart, ~1–1.5 MB). Leave '' for photo only.
   const HERO = {
-    photo: 'pier-boats',                            // your own shot later: assets/photos/pier-boats.jpg + -sm.jpg
-    // TEMP placeholder from Wikimedia Commons (free license, credit shown in the footer). Delete `url` once you have your own photo.
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pier_na_Savaneta%2C_Aruba.jpg/960px-Pier_na_Savaneta%2C_Aruba.jpg',
-    credit: { by: 'Ginelly.Q', license: 'CC BY 4.0', link: 'https://commons.wikimedia.org/wiki/File:Pier_na_Savaneta,_Aruba.jpg' },
+    photo: 'cover',                                  // their Facebook cover photo
     video: '',
-    sample: true,                                   // shows a small "Sample photo" tag
-    position: '50% 50%',
-    alt: 'The coastline and a small pier in Savaneta, Aruba'
+    position: '50% 60%',
+    alt: 'The Zeerover pier with red and green umbrellas over the sea'
   };
 
   // ===================== SWAP: photos =====================
-  // Each needs assets/photos/name-sm.jpg (800px wide) and assets/photos/name.jpg (1920px on the long side). Lowercase, hyphens.
-  // sample: true → shows a small "Sample photo" tag (for stock photos). credit: where a stock photo came from.
+  // From Zeerover's Facebook page and Google Maps listing. Swap in the owner's own photos before the site goes live.
+  // Each needs assets/photos/name-sm.jpg (800px wide) and assets/photos/name.jpg (1920px). Lowercase, hyphens.
+  // 6 photos fill the grid neatly (one big + five small).
   const PHOTOS = [
-    // TEMP placeholders from Wikimedia Commons (free licenses, credits shown in the footer).
-    // To use your own photo instead: delete `url` + `credit`, and add assets/photos/<name>.jpg + <name>-sm.jpg.
-    { name: 'panbati-fish', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Pan_bati_-_Aruba.jpg/960px-Pan_bati_-_Aruba.jpg',
-      credit: { by: 'Caribiana', license: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Pan_bati_-_Aruba.jpg' },
-      caption: { en: 'Pan bati with fried fish', pap: 'Pan bati cu pisca hasa', nl: 'Pan bati met gebakken vis' }, alt: 'Pan bati with fried fish' },
-    { name: 'plantain', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Platano_frito.JPG/960px-Platano_frito.JPG',
-      credit: { by: 'Dtarazona', license: 'CC BY-SA 4.0', link: 'https://commons.wikimedia.org/wiki/File:Platano_frito.JPG' },
-      caption: { en: 'Fried plantain', pap: 'Banana hasa', nl: 'Gebakken banaan' }, alt: 'A plate of fried plantain' },
-    { name: 'fishing-boats', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Small_fisherman_boat%2C_Schoenerhaven%2C_Oranjestad_Aruba_01.jpg/960px-Small_fisherman_boat%2C_Schoenerhaven%2C_Oranjestad_Aruba_01.jpg',
-      credit: { by: 'Ginelly.Q', license: 'CC0', link: 'https://commons.wikimedia.org/wiki/File:Small_fisherman_boat,_Schoenerhaven,_Oranjestad_Aruba_01.jpg' },
-      caption: { en: 'Local fishing boats', pap: 'Botonan di pesca local', nl: 'Lokale vissersboten' }, alt: 'A small fishing boat on the water at night' },
-    { name: 'pier', sample: true, url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Pier_pa_yega_lama%2C_Savaneta_Aruba.jpg/960px-Pier_pa_yega_lama%2C_Savaneta_Aruba.jpg',
-      credit: { by: 'Ginelly.Q', license: 'CC BY 4.0', link: 'https://commons.wikimedia.org/wiki/File:Pier_pa_yega_lama,_Savaneta_Aruba.jpg' },
-      caption: { en: 'Down to the water', pap: 'Te na awa', nl: 'Naar het water' }, alt: 'A wooden pier leading to the sea in Savaneta' },
-    // Shoot these two yourself — no free photo fits:
-    { name: 'counter-line',    sample: false, caption: { en: 'Order at the counter', pap: 'Pidi na e mostrador', nl: 'Bestellen bij de balie' }, alt: 'People ordering at the counter' },
-    { name: 'mango-ice-cream', sample: false, caption: { en: 'Homemade mango ice cream', pap: 'Ijs di mango cas', nl: 'Huisgemaakt mango-ijs' }, alt: 'A cup of mango ice cream' }
+    { name: 'pier-front',    caption: { en: 'The restaurant on the pier', pap: 'E restaurant riba e pier', nl: 'Het restaurant op de steiger' }, alt: 'The open-air restaurant built out over the water' },
+    { name: 'shrimp-basket', caption: { en: 'Shrimp and fish from the fryer, with a cold Balashi', pap: 'Camaron y pisca hasa, cu un Balashi friw', nl: 'Gebakken garnalen en vis, met een koude Balashi' }, alt: 'A basket of fried shrimp and fish next to a bottle of Balashi beer and hot sauce' },
+    { name: 'fish-plate',    caption: { en: 'Fried fish with lime', pap: 'Pisca hasa cu lamunchi', nl: 'Gebakken vis met limoen' }, alt: 'Fried fish with lime wedges in a basket' },
+    { name: 'deck-view',     caption: { en: 'Tables on the deck, right by the sea', pap: 'Mesanan riba e deck, banda di laman', nl: 'Tafels op het terras, vlak aan zee' }, alt: 'Picnic tables under the roof on the pier, with the sea behind' },
+    { name: 'sign-wall',     caption: { en: 'Look for the Zeerover sign', pap: 'Buska e bord di Zeerover', nl: 'Zoek het bord van Zeerover' }, alt: 'The blue Zeerover sign with a swordfish and ship wheel' },
+    { name: 'dining-room',   caption: { en: 'Under the roof, out of the sun', pap: 'Bou di dak, fo\'i solo', nl: 'Onder het dak, uit de zon' }, alt: 'Tables under the roof, decorated with flags and stars' }
   ];
 
   // ===================== SWAP: menu =====================
-  // SAMPLE MENU — only things mentioned in public listings and reviews. The catch changes daily.
+  // SAMPLE MENU — only things mentioned in public listings and reviews. The catch changes daily. Keep '[price]' until the owner confirms.
   const MENU = [
     { title: { en: 'From the sea', pap: 'For di laman', nl: 'Uit de zee' },
       note:  { en: 'Priced by weight. What\'s available depends on the day\'s catch.', pap: 'Prijs pa peso. Loque tin ta dependé di e pisca di awe.', nl: 'Prijs per gewicht. Wat er is hangt af van de vangst van de dag.' },
@@ -599,9 +578,9 @@ html.lock .quick{display:none}
       sub: 'A local Aruban hangout on the water. Pick your fish and shrimp at the counter, grab a cold drink and find a seat by the sea.',
       btn_how: 'How ordering works', btn_dir: 'Get directions', btn_call: 'Call', q_dir: 'Directions',
       gtk: 'Good to know before you go',
-      g1: 'Kitchen closed on Mondays', g1s: 'Plan your visit Tuesday to Sunday',
-      g2s: 'Hours to be confirmed',
-      g3: 'Bring cash', g3s: 'Cards may not be accepted',
+      g1: 'Kitchen closed on Mondays', g1s: 'The bar is still open, 12–8 PM',
+      g2s: 'Bar opens at 9 AM · to be confirmed',
+      g3: 'Cards accepted', g3s: 'Visa, Mastercard and more · per the sign at the counter',
       g4: 'Order at the counter', g4s: 'Fish and shrimp are priced by weight',
       g5: 'Come early', g5s: 'Lines get long at peak times',
       g6: 'Holiday closures', g6s: 'Check Facebook around the holidays',
@@ -627,8 +606,8 @@ html.lock .quick{display:none}
       t1: 'Really fresh fish', t2: 'Fried plantain and pan bati', t3: 'The view from the pier', t4: 'Worth the wait in line',
       visit_h: 'Come down to the pier', visit_lead: 'On the south coast in Savaneta, right on the water. Come early, because the line can get long.',
       landmark: 'On the fishing pier, by the water',
-      l_addr: 'Address', l_hours: 'Hours', l_pay: 'Payment', l_phone: 'Phone', tbc: 'Hours to be confirmed',
-      ph: 'Photo coming soon', sample: 'Sample photo', photo_by: 'Photo:', credits: 'Placeholder photos via Wikimedia Commons:'
+      l_addr: 'Address', l_hours: 'Hours', l_pay: 'Payment', l_phone: 'Phone', tbc: 'From the sign at the counter · to be confirmed',
+      ph: 'Photo coming soon'
     },
     pap: {
       nav_home: 'Inicio', nav_menu: 'Menu', nav_reviews: 'Reseña', nav_visit: 'Bishita',
@@ -637,9 +616,9 @@ html.lock .quick{display:none}
       sub: 'Un lugar local Arubiano riba awa. Scoge bo pisca y camaron na e mostrador, tuma un bebida friw y haña un sitio banda di laman.',
       btn_how: 'Con pa pidi', btn_dir: 'Haña direccion', btn_call: 'Yama', q_dir: 'Direccion',
       gtk: 'Bon pa sa promé cu bo bai',
-      g1: 'Cushina cera djaluna', g1s: 'Bin bishita nos djamars te diadomingo',
-      g2s: 'Horario pa confirma',
-      g3: 'Trece cash', g3s: 'Kisas nan no ta acepta carchi',
+      g1: 'Cushina cera djaluna', g1s: 'E bar ta habri, 12:00–20:00',
+      g2s: 'Bar ta habri 9:00 · pa confirma',
+      g3: 'Nan ta acepta carchi', g3s: 'Visa, Mastercard y mas · segun e bord na mostrador',
       g4: 'Pidi na e mostrador', g4s: 'Pisca y camaron ta bende pa peso',
       g5: 'Bin trempan', g5s: 'E fila ta bira largo ora ta druk',
       g6: 'Dianan di fiesta', g6s: 'Wak Facebook rond di e dianan di fiesta',
@@ -665,8 +644,8 @@ html.lock .quick{display:none}
       t1: 'Pisca hopi fresco', t2: 'Banana hasa y pan bati', t3: 'E bista for di e pier', t4: 'Vale la pena e fila',
       visit_h: 'Baha bin na e pier', visit_lead: 'Na e costa zuid na Savaneta, mesora riba awa. Bin trempan, pasobra e fila por bira largo.',
       landmark: 'Riba e pier di pescador, banda di awa',
-      l_addr: 'Adres', l_hours: 'Horario', l_pay: 'Pago', l_phone: 'Telefon', tbc: 'Horario pa confirma',
-      ph: 'Potret ta bin pronto', sample: 'Potret di ehempel', photo_by: 'Potret:', credits: 'Potret di ehempel via Wikimedia Commons:'
+      l_addr: 'Adres', l_hours: 'Horario', l_pay: 'Pago', l_phone: 'Telefon', tbc: 'Segun e bord na mostrador · pa confirma',
+      ph: 'Potret ta bin pronto'
     },
     nl: {
       nav_home: 'Home', nav_menu: 'Menu', nav_reviews: 'Reviews', nav_visit: 'Bezoek',
@@ -675,9 +654,9 @@ html.lock .quick{display:none}
       sub: 'Een lokale Arubaanse plek aan het water. Kies je vis en garnalen aan de balie, pak een koud drankje en zoek een plekje aan zee.',
       btn_how: 'Zo bestel je', btn_dir: 'Route plannen', btn_call: 'Bellen', q_dir: 'Route',
       gtk: 'Goed om te weten',
-      g1: 'Keuken dicht op maandag', g1s: 'Kom van dinsdag tot en met zondag',
-      g2s: 'Openingstijden nog te bevestigen',
-      g3: 'Neem contant geld mee', g3s: 'Pinnen kan mogelijk niet',
+      g1: 'Keuken dicht op maandag', g1s: 'De bar is wel open, 12:00–20:00',
+      g2s: 'Bar open vanaf 9:00 · nog te bevestigen',
+      g3: 'Pinnen kan', g3s: 'Visa, Mastercard en meer · volgens het bord bij de balie',
       g4: 'Bestellen aan de balie', g4s: 'Vis en garnalen gaan per gewicht',
       g5: 'Kom op tijd', g5s: 'Op drukke momenten is de rij lang',
       g6: 'Feestdagen', g6s: 'Check Facebook rond de feestdagen',
@@ -703,10 +682,9 @@ html.lock .quick{display:none}
       t1: 'Echt verse vis', t2: 'Gebakken banaan en pan bati', t3: 'Het uitzicht vanaf de steiger', t4: 'Het wachten waard',
       visit_h: 'Kom naar de steiger', visit_lead: 'Aan de zuidkust in Savaneta, direct aan het water. Kom op tijd, want de rij kan lang worden.',
       landmark: 'Op de vissersteiger, aan het water',
-      l_addr: 'Adres', l_hours: 'Openingstijden', l_pay: 'Betalen', l_phone: 'Telefoon', tbc: 'Openingstijden nog te bevestigen',
-      ph: 'Foto volgt', sample: 'Voorbeeldfoto', photo_by: 'Foto:', credits: 'Voorbeeldfoto\'s via Wikimedia Commons:'
-    },
-    es: {}
+      l_addr: 'Adres', l_hours: 'Openingstijden', l_pay: 'Betalen', l_phone: 'Telefoon', tbc: 'Volgens het bord bij de balie · nog te bevestigen',
+      ph: 'Foto volgt'
+    }
   };
   // =====================================================================
 
@@ -717,8 +695,8 @@ html.lock .quick{display:none}
   const L = v => (v && typeof v === 'object') ? (v[lang] || v.en || '') : (v || '');
 
   // --- Links from CONFIG ---
-  const hrefs = { directions: CONFIG.directions, google: CONFIG.google, tripadvisor: CONFIG.tripadvisor, fodors: CONFIG.fodors, facebook: CONFIG.facebook, tel: 'tel:' + CONFIG.tel };
-  $$('[data-link]').forEach(a => { const h = hrefs[a.dataset.link]; if (!h) return; a.href = h; if (!h.startsWith('tel:')) { a.target = '_blank'; a.rel = 'noopener'; } });
+  const hrefs = { directions: CONFIG.directions, google: CONFIG.google, tripadvisor: CONFIG.tripadvisor, fodors: CONFIG.fodors, facebook: CONFIG.facebook, instagram: CONFIG.instagram, tel: 'tel:' + CONFIG.tel };
+  $$('[data-link]').forEach(a => { const h = hrefs[a.dataset.link]; if (!h) { a.hidden = true; return; } a.href = h; if (!h.startsWith('tel:')) { a.target = '_blank'; a.rel = 'noopener'; } });
   $$('[data-address]').forEach(el => el.textContent = CONFIG.address);
   $$('[data-phone]').forEach(el => el.textContent = CONFIG.phone);
   $$('[data-stars]').forEach(el => {
@@ -728,12 +706,12 @@ html.lock .quick{display:none}
   });
 
   // --- Media helper: <div class="media"> with small/large image (+ optional video) and a placeholder ---
-  function fillMedia(m, { name, url, video, alt, sample, eager }) {
-    const sm = url || `assets/photos/${name}-sm.jpg`, lg = url || `assets/photos/${name}.jpg`;
+  function fillMedia(m, { name, video, alt, eager }) {
+    const sm = `assets/photos/${name}-sm.jpg`, lg = `assets/photos/${name}.jpg`;
     m.dataset.src = video || sm;
     const img = document.createElement('img');
     img.alt = alt || ''; img.decoding = 'async'; if (!eager) img.loading = 'lazy';
-    if (!url) { img.srcset = `${sm} 800w, ${lg} 1600w`; img.sizes = '(min-width: 820px) 50vw, 100vw'; }
+    img.srcset = `${sm} 800w, ${lg} 1920w`; img.sizes = eager ? '(min-width: 820px) 50vw, 100vw' : '(min-width: 820px) 34vw, 50vw';
     img.src = sm;
     m.appendChild(img);
     if (video) {
@@ -742,9 +720,8 @@ html.lock .quick{display:none}
       v.setAttribute('aria-hidden', 'true'); m.appendChild(v);
       v.addEventListener('error', () => v.remove());
     }
-    if (sample) { const tg = document.createElement('span'); tg.className = 'tag'; tg.dataset.t = 'sample'; m.appendChild(tg); }
     const ph = document.createElement('div'); ph.className = 'ph';
-    ph.innerHTML = '<svg aria-hidden="true"><use href="#i-logo"/></svg><span data-t="ph"></span>' + (CONFIG.showFilePaths ? '<code></code>' : '');
+    ph.innerHTML = '<span data-t="ph">Photo coming soon</span>' + (CONFIG.showFilePaths ? '<code></code>' : '');
     if (CONFIG.showFilePaths) ph.querySelector('code').textContent = `${lg} + ${name}-sm.jpg`;
     m.appendChild(ph);
     img.addEventListener('error', () => m.classList.add('is-missing'));
@@ -752,7 +729,7 @@ html.lock .quick{display:none}
   }
 
   // --- Hero ---
-  fillMedia($('#heroMedia'), { name: HERO.photo, url: HERO.url, video: HERO.video, alt: HERO.alt, sample: HERO.sample, eager: true });
+  fillMedia($('#heroMedia'), { name: HERO.photo, video: HERO.video, alt: HERO.alt, eager: true });
   if (HERO.position) $$('#heroMedia img, #heroMedia video').forEach(el => el.style.objectPosition = HERO.position);
 
   // --- Gallery ---
@@ -760,24 +737,10 @@ html.lock .quick{display:none}
   PHOTOS.forEach((p, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
     const m = document.createElement('div'); m.className = 'media';
-    fillMedia(m, { name: p.name, url: p.url, alt: p.alt, sample: p.sample });
+    fillMedia(m, { name: p.name, alt: p.alt });
     const cap = document.createElement('span'); cap.className = 'cap'; cap.dataset.cap = i; m.appendChild(cap);
     b.appendChild(m); gal.appendChild(b);
   });
-
-  // --- Photo credits (required by the free licenses of the placeholder photos) ---
-  function renderCredits() {
-    const box = $('#photoCredits'); box.innerHTML = '';
-    const list = [HERO, ...PHOTOS].filter(p => p.url && p.credit);
-    if (!list.length) return;
-    box.append(t('credits') + ' ');
-    list.forEach((p, i) => {
-      const a = document.createElement('a'); a.href = p.credit.link; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = `${p.credit.by} (${p.credit.license})`;
-      box.append(a); if (i < list.length - 1) box.append(', ');
-    });
-    box.append('.');
-  }
 
   // --- Menu ---
   function renderMenu() {
@@ -836,7 +799,7 @@ html.lock .quick{display:none}
     $('#revLead').hidden = noRatings; $('#revLeadNo').hidden = !noRatings;
     $$('[data-cap]').forEach(el => el.textContent = L(PHOTOS[el.dataset.cap].caption));
     $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    renderMenu(); renderHours(); renderCredits();
+    renderMenu(); renderHours();
   }
   function setLang(code) { lang = code; try { localStorage.setItem('zr-lang', code); } catch (e) {} applyLang(); }
   applyLang();
@@ -860,9 +823,9 @@ html.lock .quick{display:none}
   function show(i) {
     const list = shown(); if (!list.length) return;
     cur = (i + list.length) % list.length; const p = PHOTOS[list[cur].dataset.i];
-    lbimg.src = p.url || `assets/photos/${p.name}.jpg`; lbimg.alt = p.alt;
+    lbimg.src = `assets/photos/${p.name}.jpg`; lbimg.alt = p.alt;
     $('#lbcount').textContent = `${cur + 1} / ${list.length}`;
-    $('#lbcap').textContent = L(p.caption) + (p.credit ? ` · ${t('photo_by')} ${p.credit.by} (${p.credit.license})` : '');
+    $('#lbcap').textContent = L(p.caption);
   }
   function close() { lb.hidden = true; document.documentElement.classList.remove('lock'); lbimg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
   gal.addEventListener('click', e => {
